@@ -5,132 +5,193 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfolio - Your Name</title>
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        background-color: #f7f7f7;
-        color: #333;
-        scroll-behavior: smooth;
-    }
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
 
-    header {
-        background-color: #4a90e2;
-        color: white;
-        padding: 60px 20px;
-        text-align: center;
-        animation: fadeIn 1.5s ease-in-out;
-    }
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #0c0c0c;
+    color: #fff;
+    scroll-behavior: smooth;
+}
 
-    header h1 {
-        margin: 0;
-        font-size: 2.5em;
-    }
+/* Header with gradient and glow animation */
+header {
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    text-align: center;
+    padding: 80px 20px;
+    animation: fadeIn 1.5s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
 
-    header p {
-        margin: 10px 0 0 0;
-        font-size: 1.2em;
-    }
+header::after {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 70%);
+    animation: floatGlow 10s linear infinite;
+    top: -50%;
+    left: -50%;
+    z-index: 0;
+}
 
-    nav {
-        background-color: #fff;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        position: sticky;
-        top: 0;
-        z-index: 100;
-    }
+header h1 {
+    font-size: 3em;
+    margin: 0;
+    background: linear-gradient(90deg, #fff, #ffeb3b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    z-index: 1;
+}
 
-    nav ul {
-        display: flex;
-        justify-content: center;
-        list-style: none;
-        margin: 0;
-        padding: 10px 0;
-    }
+header p {
+    font-size: 1.3em;
+    margin-top: 15px;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+}
 
-    nav ul li {
-        margin: 0 15px;
-    }
+/* Navigation */
+nav {
+    background: #111;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
 
-    nav ul li a {
-        text-decoration: none;
-        color: #333;
-        font-weight: bold;
-        transition: color 0.3s;
-    }
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 12px 0;
+}
 
-    nav ul li a:hover {
-        color: #4a90e2;
-    }
+nav ul li {
+    margin: 0 20px;
+}
 
-    section {
-        padding: 60px 20px;
-        max-width: 1000px;
-        margin: auto;
-        opacity: 0;
-        transform: translateY(20px);
-        animation: fadeInUp 1s forwards;
-    }
+nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    position: relative;
+    transition: all 0.3s;
+}
 
-    section:nth-of-type(1) { animation-delay: 0.3s; }
-    section:nth-of-type(2) { animation-delay: 0.6s; }
-    section:nth-of-type(3) { animation-delay: 0.9s; }
-    section:nth-of-type(4) { animation-delay: 1.2s; }
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background: #00fff0;
+    transition: all 0.3s;
+}
 
-    section h2 {
-        text-align: center;
-        margin-bottom: 40px;
-        color: #4a90e2;
-    }
+nav ul li a:hover::after {
+    width: 100%;
+}
 
-    .projects, .skills, .contact {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 20px;
-    }
+/* Sections */
+section {
+    padding: 80px 20px;
+    max-width: 1000px;
+    margin: auto;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeInUp 1s forwards;
+}
 
-    .card {
-        background-color: #fff;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        transition: transform 0.3s, box-shadow 0.3s;
-    }
+section:nth-of-type(1) { animation-delay: 0.3s; }
+section:nth-of-type(2) { animation-delay: 0.6s; }
+section:nth-of-type(3) { animation-delay: 0.9s; }
+section:nth-of-type(4) { animation-delay: 1.2s; }
 
-    .card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-    }
+section h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5em;
+    background: linear-gradient(90deg, #00fff0, #ff00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
 
-    footer {
-        background-color: #333;
-        color: white;
-        text-align: center;
-        padding: 20px;
-        animation: fadeIn 1.5s ease-in-out;
-    }
+/* Cards */
+.projects, .skills, .contact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
 
-    a {
-        color: #4a90e2;
-    }
+.card {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    transition: transform 0.6s, box-shadow 0.6s;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
 
-    /* Animations */
-    @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-    }
+.card:hover {
+    transform: rotateY(10deg) scale(1.05);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.7);
+}
 
-    @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
+/* Skills bar */
+.skill-bar {
+    position: relative;
+    height: 25px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.skill-bar span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00fff0, #ff00ff);
+    border-radius: 15px;
+    animation: fillBar 2s forwards;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fillBar { from { width: 0%; } to { width: var(--width); } }
+@keyframes floatGlow { 0% { transform: translate(0,0); } 50% { transform: translate(50px,50px); } 100% { transform: translate(0,0); } }
+
 </style>
 </head>
 <body>
 
 <header>
     <h1>Your Name</h1>
-    <p>Web Developer | Programmer | Designer</p>
+    <p>AI & ML Engineer | Data Scientist | Deep Learning Enthusiast</p>
 </header>
 
 <nav>
@@ -145,7 +206,7 @@
 <section id="about">
     <h2>About Me</h2>
     <p>
-        Hi! I am Your Name, a passionate developer with experience in building modern and responsive web applications. I enjoy solving complex problems and turning ideas into functional solutions.
+        Hi! I am Your Name, an AI and ML engineer passionate about building intelligent systems. My expertise lies in deep learning, computer vision, NLP, and data-driven solutions.
     </p>
 </section>
 
@@ -153,18 +214,18 @@
     <h2>Projects</h2>
     <div class="projects">
         <div class="card">
-            <h3>Project 1</h3>
-            <p>Brief description of your project. Include technologies used and key features.</p>
+            <h3>Object Detection System</h3>
+            <p>Real-time object detection using YOLOv5 and OpenCV. Deployed with Python for live video feeds.</p>
             <a href="#">View Project</a>
         </div>
         <div class="card">
-            <h3>Project 2</h3>
-            <p>Brief description of your project. Include technologies used and key features.</p>
+            <h3>Chatbot with NLP</h3>
+            <p>Developed an intelligent chatbot using Rasa and GPT models for conversational AI applications.</p>
             <a href="#">View Project</a>
         </div>
         <div class="card">
-            <h3>Project 3</h3>
-            <p>Brief description of your project. Include technologies used and key features.</p>
+            <h3>Predictive Analytics</h3>
+            <p>Implemented machine learning models to predict stock prices and user behavior patterns with Python and scikit-learn.</p>
             <a href="#">View Project</a>
         </div>
     </div>
@@ -173,10 +234,26 @@
 <section id="skills">
     <h2>Skills</h2>
     <div class="skills">
-        <div class="card">HTML, CSS, JavaScript</div>
-        <div class="card">Python, Django, Flask</div>
-        <div class="card">React, Node.js</div>
-        <div class="card">Git, GitHub, CI/CD</div>
+        <div class="card">
+            <p>Python & Libraries (NumPy, Pandas, Scikit-learn)</p>
+            <div class="skill-bar"><span style="--width: 95%;"></span></div>
+        </div>
+        <div class="card">
+            <p>Deep Learning (TensorFlow, PyTorch, Keras)</p>
+            <div class="skill-bar"><span style="--width: 90%;"></span></div>
+        </div>
+        <div class="card">
+            <p>Computer Vision (OpenCV, YOLO, MediaPipe)</p>
+            <div class="skill-bar"><span style="--width: 85%;"></span></div>
+        </div>
+        <div class="card">
+            <p>Natural Language Processing (Rasa, Transformers, GPT)</p>
+            <div class="skill-bar"><span style="--width: 80%;"></span></div>
+        </div>
+        <div class="card">
+            <p>Data Visualization & Analytics (Matplotlib, Seaborn)</p>
+            <div class="skill-bar"><span style="--width: 90%;"></span></div>
+        </div>
     </div>
 </section>
 
@@ -187,10 +264,10 @@
             <p>Email: <a href="mailto:yourname@example.com">yourname@example.com</a></p>
         </div>
         <div class="card">
-            <p>Phone: +91-XXXXXXXXXX</p>
+            <p>LinkedIn: <a href="#">linkedin.com/in/yourname</a></p>
         </div>
         <div class="card">
-            <p>LinkedIn: <a href="#">linkedin.com/in/yourname</a></p>
+            <p>GitHub: <a href="#">github.com/yourusername</a></p>
         </div>
     </div>
 </section>
